@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Scan report{% endblock %}
+{% block page_heading %}Scan report{% endblock %}
+{% block content %}
+<div class="breadcrumb"><a href="{{ url_for('index') }}">Dashboard</a> / Scan #{{ scan['id'] }}</div>
+<div class="report-head"><div><span class="section-kicker">ANALYSIS COMPLETE / REPORT #{{ scan['id'] }}</span><h1>URL security report</h1><p class="muted break">{{ scan['url'] }}</p></div><a class="outline-btn" href="{{ url_for('history') }}">Scan history</a></div>
+<div class="result-grid">
+  <section class="score-card">
+    <span class="section-kicker">HEURISTIC RISK SCORE</span>
+    <div class="score-ring {{ scan['verdict']|lower|replace(' ', '-') }}" style="--score: {{ scan['risk_score'] * 3.6 }}deg"><div><strong>{{ scan['risk_score'] }}</strong><small>/ 100</small></div></div>
+    <span class="verdict large {{ scan['verdict']|lower|replace(' ', '-') }}">{{ scan['verdict'] }}</span>
+    <p class="muted small">Scanned {{ scan['scanned_at'] }}</p>
+  </section>
+  <section class="findings-card">
+    <span class="section-kicker">DETECTION FINDINGS</span><h2>Why this score?</h2>
+    <ul class="findings">{% for reason in reasons %}<li><span>!</span>{{ reason }}</li>{% endfor %}</ul>
+    <div class="summary-box">{{ "Several warning signs were detected. Avoid sharing sensitive information." if scan['risk_score'] >= 50 else ("Some warning signs were detected. Verify the destination independently." if scan['risk_score'] >= 25 else "Few configured warning signs were detected. This does not certify the website as safe.") }}</div>
+  </section>
+</div>
+<section class="details-panel"><span class="section-kicker">URL DETAILS</span><div class="detail-line"><span>Submitted URL</span><strong class="break">{{ scan['url'] }}</strong></div><div class="detail-line"><span>Normalized URL</span><strong class="break">{{ scan['normalized_url'] }}</strong></div><div class="detail-line"><span>Stored report</span><strong>#{{ scan['id'] }}</strong></div></section>
+<div class="notice"><strong>Limitations:</strong> This is an explainable heuristic assessment, not a machine-learning prediction or a guarantee. PhishGuard never visits the submitted URL. Verify suspicious links through a trusted channel.</div>
+<div class="action-row"><a class="primary-btn" href="{{ url_for('index') }}">← Scan another URL</a><button class="outline-btn" onclick="window.print()">Print report</button></div>
+{% endblock %}

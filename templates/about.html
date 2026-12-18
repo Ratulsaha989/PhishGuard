@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}About project{% endblock %}
+{% block page_heading %}About project{% endblock %}
+{% block content %}
+<div class="page-intro"><span class="section-kicker">PROJECT DOCUMENTATION</span><h1>About PhishGuard</h1><p class="muted">An educational URL analysis tool for learning defensive cybersecurity concepts.</p></div>
+<div class="about-grid">
+<section class="details-panel"><h2>Project objective</h2><p>PhishGuard analyzes URL structure and applies transparent rules to flag patterns commonly associated with deceptive links. It produces a risk score, verdict, and human-readable findings.</p><h2>How it works</h2><ol class="steps"><li>Receive and validate the URL string.</li><li>Parse its scheme, hostname, and URL components.</li><li>Apply heuristic checks such as IP-based hosts, URL shorteners, punycode, and suspicious terms.</li><li>Aggregate rule weights into a score from 0 to 100.</li><li>Store the result in SQLite and display a report.</li></ol></section>
+<section class="details-panel"><h2>Technology</h2><div class="tech-tags"><span>Python</span><span>Flask</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SQLite</span></div><h2>Risk bands</h2><div class="risk-band"><b>0–24</b><span class="verdict low-risk">Low Risk</span></div><div class="risk-band"><b>25–49</b><span class="verdict suspicious">Suspicious</span></div><div class="risk-band"><b>50–100</b><span class="verdict high-risk">High Risk</span></div></section>
+</div>
+<div class="notice"><strong>Academic note:</strong> The score is a manually designed heuristic, not a calibrated probability. A false positive or false negative is possible. The system does not browse URLs, verify TLS certificates, follow redirects, or query an external reputation service.</div>
+{% endblock %}
